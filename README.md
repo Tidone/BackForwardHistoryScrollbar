@@ -11,7 +11,7 @@ This repo is based on the Firefox addon [BackForwardHistoryTweaks](https://githu
 ## Installation
 
 1. Install userChrome.js
-    - Follow the instructions in [this repo](https://github.com/xiaoxiaoflood/firefox-scripts) (confirmed working) or [this repo](https://github.com/xiaoxiaoflood/firefox-scripts) (maybe)
+    - Follow the instructions in [this repo](https://github.com/Endor8/userChrome.js) (confirmed working) or [this repo](https://github.com/xiaoxiaoflood/firefox-scripts) (maybe)
 1. Copy the `userChrome.js` file to the `<Firefox profile>/chrome` folder
     - Windows: `AppData/Roaming/Mozilla/Firefox/Profiles/<profile>/chrome`
 1. You may have to delete the Firefox cache to force it to reload the file

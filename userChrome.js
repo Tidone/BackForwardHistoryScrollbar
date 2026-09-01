@@ -83,10 +83,32 @@ function FillHistoryMenu(event) {
             j = end;
         }
 
-        aParent.setAttribute("scrollbars", true);
-        aParent._scrollBox.scrollbox.style.overflowY = "auto";
-        aParent._scrollBox._scrollButtonUp.style.display = "none";
-        //aParent._scrollBox._scrollButtonDown.style.display = "none";
+        // Modern Firefox scrollbar fix (enforces visibility)
+        aParent.setAttribute("scrollbars", "true");
+        aParent.style.setProperty("overflow-y", "auto", "important");
+        aParent.style.setProperty("scrollbar-width", "auto", "important"); 
+
+        try {
+            // Apply to the modern Shadow DOM container if it exists
+            if (aParent.shadowRoot) {
+                let shadowBox = aParent.shadowRoot.querySelector('[part="arrowscrollbox"], scrollbox, .popup-internal-box');
+                if (shadowBox) {
+                    shadowBox.style.setProperty("overflow-y", "auto", "important");
+                    shadowBox.style.setProperty("scrollbar-width", "auto", "important");
+                }
+            }
+            
+            // Keep legacy fallback to prevent errors on older configurations
+            if (aParent._scrollBox && aParent._scrollBox.scrollbox) {
+                aParent._scrollBox.scrollbox.style.setProperty("overflow-y", "auto", "important");
+                aParent._scrollBox.scrollbox.style.setProperty("scrollbar-width", "auto", "important");
+                if (aParent._scrollBox._scrollButtonUp) {
+                    aParent._scrollBox._scrollButtonUp.style.display = "none";
+                }
+            }
+        } catch (e) {
+            console.error("Scrollbar style update failed:", e);
+        }
 
         do {
             let tooltip,
